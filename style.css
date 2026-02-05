@@ -1,0 +1,139 @@
+/* --- ზოგადი სტილები და Custom Font --- */
+:root {
+    --text-dark: #333;
+    --text-light: #666;
+    --primary-color: #6a11cb;
+    --secondary-color: #2575fc;
+}
+
+body {
+    margin: 0;
+    /* 1. Custom Font გამოყენება */
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* --- 2. ანიმაცია და გრადიენტები (Background Animation) --- */
+
+/* ვქმნით "სცენარს" ანიმაციისთვის */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.animated-background {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1; /* რომ სხვა ელემენტების უკან იყოს */
+    /* 2. Gradient: რთული გრადიენტი */
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%; /* ფონი გავადიდეთ, რომ მოძრაობა გამოჩნდეს */
+    /* 2. Animation: ვიყენებთ შექმნილ სცენარს */
+    animation: gradientShift 15s ease infinite; /* 15 წამი, უსასრულოდ */
+}
+
+
+/* --- კონტეინერები --- */
+.container {
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 { color: white; margin-bottom: 10px; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+header p { color: rgba(255,255,255,0.8); margin-bottom: 40px; }
+
+.cards-wrapper {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* --- 3. მთავარი ბარათის სტილი (Shadows, Transition) --- */
+.card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    width: 250px;
+    text-align: center;
+    
+    /* 3. Shadows: საწყისი, ნაზი ჩრდილი */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    
+    /* 4. Transition: ეს აუცილებელია! ამის გარეშე hover იქნება უხეში.
+       "all 0.4s ease" ნიშნავს: ნებისმიერი ცვლილება მოხდეს 0.4 წამში, რბილად. */
+    transition: all 0.4s ease;
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.card h2 { color: var(--text-dark); margin-bottom: 15px; }
+.card p { color: var(--text-light); margin-bottom: 30px; font-size: 0.9rem; }
+
+
+/* --- 4. Hover ეფექტები და Transform --- */
+
+/* რა მოხდეს, როცა ბარათს მაუსს მივატანთ? */
+.card:hover {
+    /* 4. Transform: ბარათი აიწევს 15 პიქსელით ზემოთ */
+    transform: translateY(-15px);
+    
+    /* 3. Shadows: ჩრდილი ხდება უფრო დიდი და მუქი, რაც სიღრმის ეფექტს ქმნის */
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* შუა ბარათის გამორჩევა */
+.card.popular {
+    /* 4. Transform: ეს ბარათი თავიდანვე ოდნავ დიდია */
+    transform: scale(1.05);
+    border: 2px solid var(--secondary-color);
+}
+
+/* რა მოხდეს შუა ბარათის hover-ზე? */
+.card.popular:hover {
+    /* scale(1.05) უნდა შევინარჩუნოთ და დავუმატოთ აწევა */
+    transform: scale(1.05) translateY(-15px);
+}
+
+
+/* --- ღილაკები (Gradients, Hover, Transitions) --- */
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    
+    /* 2. Gradient ღილაკისთვის */
+    background: linear-gradient(to right, var(--text-dark), #555);
+    color: white;
+    
+    /* 4. Transition ღილაკისთვის */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-popular {
+    /* განსხვავებული გრადიენტი პოპულარული ღილაკისთვის */
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+}
+
+/* ღილაკის Hover ეფექტი */
+.btn:hover {
+    /* 4. Transform: ღილაკი ოდნავ იზრდება */
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn:active {
+    /* როცა ღილაკს ვაჭერთ */
+    transform: scale(0.95);
+}
